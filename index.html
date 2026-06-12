@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Resultados (RAR) - Evolução Trimestral</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #1e40af; 
+            color: #1e40af;
+            background-color: #eff6ff; 
+        }
+        
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.875rem;
+        }
+        .data-table th {
+            background-color: #f1f5f9;
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 1px solid #cbd5e1;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+        }
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .data-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        
+        /* Badges de histórico */
+        .hist-badge {
+            display: inline-block;
+            background-color: #f1f5f9;
+            color: #64748b;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <header class="bg-white sticky top-0 z-50 shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-4">
+                    <div class="bg-brand-800 w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-chart-line text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-xl text-slate-900 leading-tight">Relatório de Resultados</span>
+                        <span class="block text-sm font-medium text-slate-500">Trimestre: Março a Maio</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-1 h-full items-center text-sm font-semibold uppercase tracking-wide text-slate-500 overflow-x-auto">
+                    <button onclick="showSection('visao-geral')" class="nav-btn tab-active px-4 py-7 transition-colors hover:text-brand-800 whitespace-nowrap" id="btn-visao-geral">Visão Geral</button>
+                    <button onclick="showSection('encerramentos')" class="nav-btn px-4 py-7 transition-colors hover:text-brand-800 whitespace-nowrap" id="btn-encerramentos">Encerramentos</button>
+                    <button onclick="showSection('decisoes')" class="nav-btn px-4 py-7 transition-colors hover:text-brand-800 whitespace-nowrap" id="btn-decisoes">Decisões</button>
+                    <button onclick="showSection('carteira')" class="nav-btn px-4 py-7 transition-colors hover:text-brand-800 whitespace-nowrap" id="btn-carteira">Carteira & Audiências</button>
+                    <button onclick="showSection('equipe')" class="nav-btn px-4 py-7 transition-colors hover:text-brand-800 whitespace-nowrap" id="btn-equipe">Equipe & Produtividade</button>
+                </nav>
+                <div class="md:hidden">
+                    <button class="text-slate-600 hover:text-brand-800 p-2"><i class="fa-solid fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <section id="visao-geral" class="content-section active">
+            <div class="bg-brand-900 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-1">Visão Estratégica Geral</h2>
+                    <p class="text-brand-100 font-medium text-lg">Resumo consolidado com comparativo trimestral</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                
+                <!-- Big Numbers Comparativos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="bg-blue-100 p-3 rounded-lg text-blue-600 mt-1">
+                            <i class="fa-solid fa-folder-open text-2xl"></i>
+                        </div>
+                        <div class="w-full">
+                            <p class="text-sm font-bold text-slate-500 uppercase">Base Ativa</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1 mb-2">707</p>
+                            <div class="flex justify-between items-center text-xs border-t border-slate-100 pt-2 mt-2">
+                                <span class="text-slate-500 font-medium">Mar: <strong class="text-slate-700">552</strong></span>
+                                <span class="text-slate-500 font-medium">Abr: <strong class="text-slate-700">584</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="bg-emerald-100 p-3 rounded-lg text-emerald-600 mt-1">
+                            <i class="fa-solid fa-file-circle-plus text-2xl"></i>
+                        </div>
+                        <div class="w-full">
+                            <p class="text-sm font-bold text-slate-500 uppercase">Novas Entradas</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1 mb-2">45</p>
+                            <div class="flex justify-between items-center text-xs border-t border-slate-100 pt-2 mt-2">
+                                <span class="text-slate-500 font-medium">Mar: <strong class="text-slate-700">28</strong></span>
+                                <span class="text-slate-500 font-medium">Abr: <strong class="text-slate-700">32</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="bg-indigo-100 p-3 rounded-lg text-indigo-600 mt-1">
+                            <i class="fa-solid fa-check-double text-2xl"></i>
+                        </div>
+                        <div class="w-full">
+                            <p class="text-sm font-bold text-slate-500 uppercase">Encerrados</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1 mb-2">36</p>
+                            <div class="flex justify-between items-center text-xs border-t border-slate-100 pt-2 mt-2">
+                                <span class="text-slate-500 font-medium">Mar: <strong class="text-slate-700">5</strong></span>
+                                <span class="text-slate-500 font-medium">Abr: <strong class="text-slate-700">20</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="bg-orange-100 p-3 rounded-lg text-orange-600 mt-1">
+                            <i class="fa-solid fa-users-viewfinder text-2xl"></i>
+                        </div>
+                        <div class="w-full">
+                            <p class="text-sm font-bold text-slate-500 uppercase">Audiências</p>
+                            <p class="text-4xl font-black text-slate-800 mt-1 mb-2">29</p>
+                            <div class="flex justify-between items-center text-xs border-t border-slate-100 pt-2 mt-2">
+                                <span class="text-slate-500 font-medium">Mar: <strong class="text-slate-700">19</strong></span>
+                                <span class="text-slate-500 font-medium">Abr: <strong class="text-slate-700">18</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-map-location-dot mr-2 text-brand-600"></i> Novas Entradas (Destaques)</h3>
+                            <span class="bg-brand-50 text-brand-700 px-3 py-1 rounded-full text-xs font-bold">Crescimento contínuo no trimestre</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                                <span class="text-xs font-bold text-slate-500 uppercase mb-2">São Paulo</span>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-3xl font-black text-slate-700">16</span>
+                                </div>
+                                <div class="flex gap-4 text-[10px] text-slate-400 mt-1 uppercase font-semibold"><span class="text-slate-700">Maio</span></div>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                                <span class="text-xs font-bold text-slate-500 uppercase mb-2">Goiás</span>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-3xl font-black text-slate-700">7</span>
+                                </div>
+                                <div class="flex gap-4 text-[10px] text-slate-400 mt-1 uppercase font-semibold"><span class="text-slate-700">Maio</span></div>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                                <span class="text-xs font-bold text-slate-500 uppercase mb-2">Rio G. do Sul</span>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-3xl font-black text-slate-700">5</span>
+                                </div>
+                                <div class="flex gap-4 text-[10px] text-slate-400 mt-1 uppercase font-semibold"><span class="text-slate-700">Maio</span></div>
+                            </div>
+                            <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col items-center">
+                                <span class="text-xs font-bold text-slate-500 uppercase mb-2">Bahia</span>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-3xl font-black text-slate-700">2</span>
+                                </div>
+                                <div class="flex gap-4 text-[10px] text-slate-400 mt-1 uppercase font-semibold"><span class="text-slate-700">Maio</span></div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <p class="text-sm text-slate-600"><span class="font-semibold text-slate-700">Demais estados incluem:</span> MG (2), PR (2), PB (2), BA (2) e 9 estados com 1 processo cada.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 flex flex-col">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-file-lines mr-2 text-brand-600"></i> Relatórios Padrão</h3>
+                        <div class="flex-grow flex flex-col justify-center">
+                            <div class="flex items-center justify-between py-3 border-b border-slate-100">
+                                <span class="text-sm text-slate-600">Demandas Novas</span>
+                                <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded font-semibold">Toda Segunda</span>
+                            </div>
+                            <div class="flex items-center justify-between py-3 border-b border-slate-100">
+                                <span class="text-sm text-slate-600">Decisões Favoráveis</span>
+                                <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded font-semibold">Toda Sexta</span>
+                            </div>
+                            <div class="flex items-center justify-between py-3 border-b border-slate-100">
+                                <span class="text-sm text-slate-600">Condenação/Despesas</span>
+                                <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded font-semibold">1º Dia Útil</span>
+                            </div>
+                            <div class="flex items-center justify-between py-3">
+                                <span class="text-sm text-slate-600">Encerramento Mensal</span>
+                                <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded font-semibold">Até dia 25</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="encerramentos" class="content-section">
+            <div class="bg-slate-800 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-1">Encerramentos</h2>
+                    <p class="text-slate-300 font-medium text-lg">Evolução de desempenho dos processos finalizados</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                    <div class="bg-slate-50 px-6 py-5 border-b border-slate-100 flex justify-between items-center">
+                        <h3 class="font-bold text-slate-800 text-lg">Detalhamento Trimestral de Encerramentos</h3>
+                        <div class="flex gap-2">
+                            <span class="hist-badge">Mar: 5</span>
+                            <span class="hist-badge">Abr: 20</span>
+                            <span class="text-sm font-black bg-brand-100 text-brand-800 px-3 py-1 rounded-full">Mai: 36</span>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-1/2">Motivo do Encerramento</th>
+                                    <th class="text-center w-1/6">Março</th>
+                                    <th class="text-center w-1/6">Abril</th>
+                                    <th class="text-center w-1/6 bg-brand-50 rounded-t-lg">Maio</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-semibold text-slate-700">Extinto sem resolução do mérito</td>
+                                    <td class="text-center text-slate-500">4</td>
+                                    <td class="text-center text-slate-500">9</td>
+                                    <td class="text-center font-bold text-brand-700 bg-brand-50 text-lg">15</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-slate-700">Improcedente (Favorável)</td>
+                                    <td class="text-center text-slate-500">1</td>
+                                    <td class="text-center text-slate-500">5</td>
+                                    <td class="text-center font-bold text-emerald-600 bg-brand-50 text-lg">9</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-slate-700">Procedente em parte</td>
+                                    <td class="text-center text-slate-500">0</td>
+                                    <td class="text-center text-slate-500">2</td>
+                                    <td class="text-center font-bold text-amber-600 bg-brand-50 text-lg">7</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-slate-700">Acordo</td>
+                                    <td class="text-center text-slate-500">0</td>
+                                    <td class="text-center text-slate-500">2 <span class="text-[10px] block font-normal">(com corréu)</span></td>
+                                    <td class="text-center font-bold text-blue-600 bg-brand-50 text-lg">2</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-slate-700">Extinto com resolução / Desistência</td>
+                                    <td class="text-center text-slate-500">0</td>
+                                    <td class="text-center text-slate-500">2 <span class="text-[10px] block font-normal">(desistência)</span></td>
+                                    <td class="text-center font-bold text-slate-700 bg-brand-50 text-lg">1 <span class="text-[10px] block font-normal">(res. mérito)</span></td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="font-black text-slate-800 uppercase text-right text-xs">Total de Êxito Relativo (%)</td>
+                                    <td class="text-center font-bold text-slate-600">100%</td>
+                                    <td class="text-center font-bold text-slate-600">90%</td>
+                                    <td class="text-center font-black text-brand-800 bg-brand-100 rounded-b-lg">~72% <span class="text-[10px] block font-normal">(Improc.+Extinções)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="decisoes" class="content-section">
+            <div class="bg-slate-800 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-1">Decisões</h2>
+                    <p class="text-slate-300 font-medium text-lg">Sentenças de 1º e 2º grau proferidas no trimestre</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- 1 Grau Comparativo -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                        <div class="bg-blue-50 px-6 py-4 border-b border-blue-100 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-blue-900 text-lg">Decisões de 1º Grau</h3>
+                                <p class="text-xs text-blue-700 font-semibold uppercase tracking-wide">Volume Maio: 16</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="hist-badge mb-1">Mar: 28</span><br>
+                                <span class="hist-badge">Abr: 14</span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow space-y-6">
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div class="bg-emerald-50 rounded-lg p-3 border border-emerald-100">
+                                    <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">Improcedente</span>
+                                    <span class="block text-3xl font-bold text-emerald-600">6</span>
+                                    <div class="mt-2 text-[10px] text-emerald-700 font-medium">Mar: 8 | Abr: 6</div>
+                                </div>
+                                <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                                    <span class="text-xs font-bold text-slate-700 uppercase block mb-1">Extinção</span>
+                                    <span class="block text-3xl font-bold text-slate-600">3</span>
+                                    <div class="mt-2 text-[10px] text-slate-500 font-medium">Mar: 9 | Abr: 3</div>
+                                </div>
+                                <div class="bg-amber-50 rounded-lg p-3 border border-amber-100">
+                                    <span class="text-xs font-bold text-amber-800 uppercase block mb-1">Procedente</span>
+                                    <span class="block text-3xl font-bold text-amber-600">7</span>
+                                    <div class="mt-2 text-[10px] text-amber-700 font-medium">Mar: 11 | Abr: 5</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <p class="font-bold text-slate-800 mb-2">Detalhamento Maio:</p>
+                                <ul class="list-disc pl-4 space-y-1 text-xs">
+                                    <li><strong class="text-slate-700">Improcedentes (6):</strong> 2 negativação, 1 devolução, 1 superendividamento, 1 juros, 1 tarifas.</li>
+                                    <li><strong class="text-slate-700">Extinção (3):</strong> 3 por desistência da parte.</li>
+                                    <li><strong class="text-slate-700">Procedentes (7):</strong> 3 negativação, 1 retenção, 1 fraude, 1 juros, 1 superendividamento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 Grau Comparativo -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                        <div class="bg-indigo-50 px-6 py-4 border-b border-indigo-100 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-indigo-900 text-lg">Decisões de 2º Grau</h3>
+                                <p class="text-xs text-indigo-700 font-semibold uppercase tracking-wide">Volume Maio: 12</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="hist-badge mb-1">Mar: 12</span><br>
+                                <span class="hist-badge">Abr: 7</span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow space-y-6">
+                            <div class="grid grid-cols-2 gap-4 text-center h-[104px]">
+                                <div class="bg-emerald-50 rounded-lg p-3 border border-emerald-100 flex flex-col justify-center">
+                                    <span class="text-xs font-bold text-emerald-800 uppercase block mb-1">Favoráveis</span>
+                                    <span class="block text-4xl font-bold text-emerald-600">5</span>
+                                    <div class="mt-1 text-xs text-emerald-700 font-medium">Mar: 7 | Abr: 5</div>
+                                </div>
+                                <div class="bg-red-50 rounded-lg p-3 border border-red-100 flex flex-col justify-center">
+                                    <span class="text-xs font-bold text-red-800 uppercase block mb-1">Desfavoráveis</span>
+                                    <span class="block text-4xl font-bold text-red-600">7</span>
+                                    <div class="mt-1 text-xs text-red-700 font-medium">Mar: 5 | Abr: 2</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <p class="font-bold text-slate-800 mb-2">Detalhamento Maio:</p>
+                                <ul class="list-disc pl-4 space-y-1 text-xs">
+                                    <li><strong class="text-slate-700">Favoráveis (5):</strong> 2 negativação, 2 juros abusivos e 1 retenção indevida.</li>
+                                    <li><strong class="text-slate-700">Desfavoráveis (7):</strong> 4 negativação, 2 retenção indevida e 1 fraude.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="carteira" class="content-section">
+            <div class="bg-slate-700 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-1">Carteira & Audiências</h2>
+                    <p class="text-slate-300 font-medium text-lg">Distribuição processual e controle de pautas trimestral</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                
+                <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+                    
+                    <!-- Maiores Objetos Comparativo -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-1">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Maiores Objetos</h3>
+                        <div class="space-y-4">
+                            <div class="pb-3 border-b border-slate-50">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-brand-500"></div>
+                                    <span class="text-sm font-bold text-slate-700">Juros Abusivos</span>
+                                </div>
+                                <div class="flex justify-end text-xs text-slate-500 ml-4">
+                                    <span class="font-bold text-brand-600 bg-brand-50 px-1.5 rounded">159</span>
+                                </div>
+                            </div>
+                            <div class="pb-3 border-b border-slate-50">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-indigo-500"></div>
+                                    <span class="text-sm font-bold text-slate-700">Negativação Indevida</span>
+                                </div>
+                                <div class="flex justify-end text-xs text-slate-500 ml-4">
+                                    <span class="font-bold text-indigo-600 bg-indigo-50 px-1.5 rounded">147</span>
+                                </div>
+                            </div>
+                            <div class="pb-3 border-b border-slate-50">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-amber-500"></div>
+                                    <span class="text-sm font-bold text-slate-700">Retenção Indevida</span>
+                                </div>
+                                <div class="flex justify-end text-xs text-slate-500 ml-4">
+                                    <span class="font-bold text-amber-600 bg-amber-50 px-1.5 rounded">119</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <div class="w-2 h-2 rounded-full bg-rose-500"></div>
+                                    <span class="text-sm font-bold text-slate-700">Superendividamento</span>
+                                </div>
+                                <div class="flex justify-end text-xs text-slate-500 ml-4">
+                                    <span class="font-bold text-rose-600 bg-rose-50 px-1.5 rounded">87</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribuição por Rito Comparativo -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-1">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Rito Processual</h3>
+                        <div class="space-y-5">
+                            <div>
+                                <p class="text-sm font-bold text-slate-700 mb-1">Vara Cível</p>
+                                <div class="flex items-end gap-3 text-xs">
+                                    <div class="flex-1 bg-brand-50 border border-brand-100 rounded p-1.5 text-center">
+                                        <span class="font-bold text-brand-700 text-lg leading-none">558</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-700 mb-1">Juizado Especial (JEC)</p>
+                                <div class="flex items-end gap-3 text-xs">
+                                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded p-1.5 text-center">
+                                        <span class="font-bold text-slate-700 text-lg leading-none">135</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-700 mb-1">Procon</p>
+                                <div class="flex items-end gap-3 text-xs">
+                                    <div class="flex-1 bg-slate-50 border border-slate-200 rounded p-1.5 text-center">
+                                        <span class="font-bold text-slate-700 text-lg leading-none">14</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribuição por Região -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 lg:col-span-1 flex flex-col">
+                        <h3 class="font-bold text-slate-800 mb-4 border-b border-slate-100 pb-2">Distribuição Região</h3>
+                        <div class="flex-grow flex flex-col justify-between space-y-2">
+                            <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                                <span class="text-sm font-bold text-slate-700">Sudeste</span>
+                                <div class="text-xs text-right"><span class="font-bold text-brand-600 bg-brand-50 px-1.5 py-0.5 rounded">351</span></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                                <span class="text-sm font-bold text-slate-700">Nordeste</span>
+                                <div class="text-xs text-right"><span class="font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">132</span></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                                <span class="text-sm font-bold text-slate-700">Sul</span>
+                                <div class="text-xs text-right"><span class="font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">115</span></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                                <span class="text-sm font-bold text-slate-700">Centro-Oeste</span>
+                                <div class="text-xs text-right"><span class="font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">80</span></div>
+                            </div>
+                            <div class="flex justify-between items-center bg-slate-50 p-2 rounded">
+                                <span class="text-sm font-bold text-slate-700">Norte</span>
+                                <div class="text-xs text-right"><span class="font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">29</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Distribuição por Estado (Tabela Comparativa com Scroll) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 lg:col-span-1 overflow-hidden flex flex-col">
+                        <div class="p-6 pb-2 border-b border-slate-100">
+                            <h3 class="font-bold text-slate-800">Detalhe por Estado</h3>
+                        </div>
+                        <div class="flex-grow p-4 bg-slate-50">
+                            <div class="grid grid-cols-3 text-[10px] font-bold text-slate-400 uppercase border-b border-slate-200 pb-2 mb-2 pr-2">
+                                <div class="col-span-2">Estado</div>
+                                <div class="text-right text-brand-600">Maio</div>
+                            </div>
+                            <div class="space-y-1.5 text-xs h-[200px] overflow-y-auto pr-2 custom-scrollbar">
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">São Paulo</div><div class="text-right font-bold text-brand-700">231</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Rio de Janeiro</div><div class="text-right font-bold text-brand-700">68</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Rio Grande do Sul</div><div class="text-right font-bold text-brand-700">60</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Bahia</div><div class="text-right font-bold text-brand-700">46</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Goiás</div><div class="text-right font-bold text-brand-700">45</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Minas Gerais</div><div class="text-right font-bold text-brand-700">42</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Paraná</div><div class="text-right font-bold text-brand-700">39</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Alagoas</div><div class="text-right font-bold text-brand-700">17</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Santa Catarina</div><div class="text-right font-bold text-brand-700">16</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Sergipe</div><div class="text-right font-bold text-brand-700">15</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Maranhão</div><div class="text-right font-bold text-brand-700">14</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Distrito Federal</div><div class="text-right font-bold text-brand-700">13</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Ceará</div><div class="text-right font-bold text-brand-700">12</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Mato Grosso</div><div class="text-right font-bold text-brand-700">12</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Espírito Santo</div><div class="text-right font-bold text-brand-700">10</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Mato Grosso do Sul</div><div class="text-right font-bold text-brand-700">10</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Tocantins</div><div class="text-right font-bold text-brand-700">9</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Pernambuco</div><div class="text-right font-bold text-brand-700">8</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Rio Grande do Norte</div><div class="text-right font-bold text-brand-700">8</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Amazonas</div><div class="text-right font-bold text-brand-700">6</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Paraíba</div><div class="text-right font-bold text-brand-700">6</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Piauí</div><div class="text-right font-bold text-brand-700">6</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Rondônia</div><div class="text-right font-bold text-brand-700">6</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Pará</div><div class="text-right font-bold text-brand-700">5</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center border-b border-slate-100 pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Roraima</div><div class="text-right font-bold text-brand-700">2</div>
+                                </div>
+                                <div class="grid grid-cols-3 items-center pb-1">
+                                    <div class="col-span-2 font-semibold text-slate-700">Acre</div><div class="text-right font-bold text-brand-700">1</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="px-6 py-4 bg-orange-50 border-b border-orange-100 flex justify-between items-center">
+                            <h3 class="font-bold text-orange-900"><i class="fa-regular fa-calendar-check mr-2"></i> Audiências Realizadas</h3>
+                            <span class="bg-orange-200 text-orange-900 px-2 py-1 rounded text-xs font-bold">Sem pendências de pauta</span>
+                        </div>
+                        <div class="p-6">
+                            <table class="w-full text-sm text-left">
+                                <thead>
+                                    <tr class="text-slate-400 font-bold border-b border-slate-100">
+                                        <th class="pb-2">Responsável</th>
+                                        <th class="text-center pb-2">Mar</th>
+                                        <th class="text-center pb-2">Abr</th>
+                                        <th class="text-center pb-2 text-orange-600">Mai</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-50">
+                                        <td class="py-3 font-semibold text-slate-700">Advogado Interno</td>
+                                        <td class="text-center text-slate-500">1</td>
+                                        <td class="text-center text-slate-500">2</td>
+                                        <td class="text-center font-bold text-orange-600 text-lg">9</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-slate-700">Correspondente</td>
+                                        <td class="text-center text-slate-500">18</td>
+                                        <td class="text-center text-slate-500">16</td>
+                                        <td class="text-center font-bold text-orange-600 text-lg">20</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-xs text-slate-400 mt-3 text-right">Nota Maio: Das 20 correspondentes, 13 foram presenciais.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="px-6 py-4 bg-purple-50 border-b border-purple-100">
+                            <h3 class="font-bold text-purple-900"><i class="fa-solid fa-microphone-lines mr-2"></i> Sustentação Oral & Despachos</h3>
+                        </div>
+                        <div class="p-6">
+                            <table class="w-full text-sm text-left">
+                                <thead>
+                                    <tr class="text-slate-400 font-bold border-b border-slate-100">
+                                        <th class="pb-2">Atividade</th>
+                                        <th class="text-center pb-2">Mar</th>
+                                        <th class="text-center pb-2">Abr</th>
+                                        <th class="text-center pb-2 text-purple-600">Mai</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-slate-50">
+                                        <td class="py-3 font-semibold text-slate-700"><i class="fa-solid fa-comments text-purple-300 mr-2"></i> Despachos</td>
+                                        <td class="text-center text-slate-500">6</td>
+                                        <td class="text-center text-slate-500">7</td>
+                                        <td class="text-center font-bold text-purple-600 text-lg">11</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold text-slate-700"><i class="fa-solid fa-gavel text-purple-300 mr-2"></i> Sustentações Orais</td>
+                                        <td class="text-center text-slate-500">0</td>
+                                        <td class="text-center text-slate-500">1</td>
+                                        <td class="text-center font-bold text-purple-600 text-lg">3</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="equipe" class="content-section">
+            <div class="bg-slate-900 text-white py-10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold mb-1">Equipe & Produtividade</h2>
+                    <p class="text-slate-400 font-medium text-lg">Métricas individuais e ocorrências operacionais (Março a Maio)</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+                
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-white px-6 py-5 border-b border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-lg">Produtividade Individual Consolidada</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th class="w-1/4">Advogado(a) / Cargo</th>
+                                    <th class="text-center">Compromissos<br><span class="text-[10px] text-slate-400 font-normal">Mar / Abr / Mai</span></th>
+                                    <th class="text-center">Prazos Cumpridos<br><span class="text-[10px] text-slate-400 font-normal">Mar / Abr / Mai</span></th>
+                                    <th class="w-1/3">Detalhamento Principal de Peças (Maio)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="font-bold text-brand-700">Gabriel Haron (GHA)</div>
+                                        <div class="text-xs text-slate-500">Advogado</div>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">49</span> / <span class="text-slate-400">38</span> / <span class="font-bold text-brand-600 text-lg">75</span>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">32</span> / <span class="text-slate-400">26</span> / <span class="font-bold text-brand-600 text-lg">71</span>
+                                    </td>
+                                    <td class="text-xs text-slate-600">21 contestações, 21 recursos, 6 manifestações, 5 agravos, 1 defesa adm, 17 diversos.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="font-bold text-brand-700">Jaqueline Silva (JAJS)</div>
+                                        <div class="text-xs text-slate-500">Advogada</div>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">54</span> / <span class="text-slate-400">41</span> / <span class="font-bold text-brand-600 text-lg">78</span>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">40</span> / <span class="text-slate-400">29</span> / <span class="font-bold text-brand-600 text-lg">79</span>
+                                    </td>
+                                    <td class="text-xs text-slate-600">30 contestações, 15 recursos, 12 manifestações, 5 agravos, 1 embargos, 2 memoriais, 14 div.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="font-bold text-brand-700">Marina Berenguer (MBBE)</div>
+                                        <div class="text-xs text-slate-500">Estagiária</div>
+                                    </td>
+                                    <td class="text-center font-medium text-slate-300">- / - / -</td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">18</span> / <span class="text-slate-400">14</span> / <span class="font-bold text-brand-600 text-lg">55</span>
+                                    </td>
+                                    <td class="text-xs text-slate-600">24 contestações, 14 recursos, 13 contrarrazões, 2 manifestações, 1 memoriais, 1 provas.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="font-bold text-brand-700">Lorena Silva (LMSI)</div>
+                                        <div class="text-xs text-slate-500">Estagiária (Desligada em Maio)</div>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">-</span> / <span class="text-slate-400">-</span> / <span class="font-bold text-slate-600 text-lg">21</span>
+                                    </td>
+                                    <td class="text-center font-medium">
+                                        <span class="text-slate-400">11</span> / <span class="text-slate-400">13</span> / <span class="font-bold text-slate-600 text-lg">19</span>
+                                    </td>
+                                    <td class="text-xs text-slate-600">19 contestações elaboradas.</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="font-bold text-brand-700">Ana Cecília Souza (ACAS)</div>
+                                        <div class="text-xs text-slate-500">Equipe</div>
+                                    </td>
+                                    <td class="text-center font-medium text-slate-300">- / - / -</td>
+                                    <td class="text-center font-medium text-slate-300">- / - / -</td>
+                                    <td class="text-xs text-slate-500 italic">Em período de treinamento.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="bg-red-50 p-3 rounded-xl text-red-500">
+                            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-1">Ocorrências e Prejuízo (Maio)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-2">Ausência de comparecimento em uma audiência diante da não contratação de correspondente para o ato, por falha da Controladoria.</p>
+                            <span class="inline-block bg-red-100 text-red-700 text-xs px-2 py-1 rounded font-bold">Ocorrência Operacional</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="bg-slate-50 p-3 rounded-xl text-slate-500">
+                                <i class="fa-solid fa-users-gear text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-1">Movimentações da Equipe</h4>
+                                <ul class="text-sm text-slate-600 space-y-2 mt-2">
+                                    <li><i class="fa-solid fa-arrow-right-from-bracket text-red-400 mr-1"></i> <span class="font-semibold">Turnover (Maio):</span> Lorena (LMSI) pediu desligamento.</li>
+                                    <li><i class="fa-solid fa-graduation-cap text-emerald-500 mr-1"></i> <span class="font-semibold">Treinamento:</span> A estagiária Ana Cecília (ACAS) está em período de treinamento.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p>&copy; 2024 - Relatório de Resultados Consolidado Trimestral</p>
+            <p class="text-xs mt-1 text-slate-400">Gerado exclusivamente para análise interna de desempenho legal.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
